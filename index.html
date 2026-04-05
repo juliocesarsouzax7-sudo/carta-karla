@@ -1,163 +1,43 @@
-index.html<!DOCTYPE html><html lang="pt-br">
+<!DOCTYPE html>
+<html lang="pt-br">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Para Karla ❤️</title><style>
-body {
-    margin: 0;
-    font-family: Arial;
-    overflow: hidden;
-}
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Para Karla ❤️</title>
 
-body::before {
-    content: "";
-    position: fixed;
-    width: 100%;
-    height: 100%;
-    background: url('fundo.jpg') no-repeat center/cover;
-    filter: blur(5px) brightness(0.4);
-    animation: zoom 20s infinite alternate;
-    z-index: -1;
-}
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(#ff9a9e, #fad0c4);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
 
-@keyframes zoom {
-    from {transform: scale(1);} 
-    to {transform: scale(1.1);} 
-}
+    .carta {
+      background: white;
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.2);
+      max-width: 300px;
+      text-align: center;
+    }
 
-.envelope {
-    position: absolute;
-    width: 220px;
-    height: 130px;
-    background: white;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    cursor: pointer;
-    border-radius: 10px;
-    animation: pulse 2s infinite;
-}
+    h1 {
+      color: #ff4d6d;
+    }
+  </style>
+</head>
 
-@keyframes pulse {
-    0% {transform: translate(-50%, -50%) scale(1);} 
-    50% {transform: translate(-50%, -50%) scale(1.05);} 
-    100% {transform: translate(-50%, -50%) scale(1);} 
-}
-
-.envelope:before {
-    content: "";
-    position: absolute;
-    border-left: 110px solid transparent;
-    border-right: 110px solid transparent;
-    border-bottom: 65px solid #ff4757;
-    top: -65px;
-}
-
-.carta {
-    display: none;
-    text-align: center;
-    color: white;
-    padding: 20px;
-}
-
-.nome {
-    font-size: 40px;
-    opacity: 0;
-    animation: aparecer 2s forwards;
-}
-
-@keyframes aparecer {
-    to {opacity: 1;}
-}
-
-.texto {
-    margin-top: 20px;
-    font-size: 20px;
-    min-height: 120px;
-}
-
-img {
-    width: 80%;
-    max-width: 320px;
-    border-radius: 15px;
-    margin-top: 20px;
-}
-
-.botao {
-    margin-top: 20px;
-    padding: 10px 20px;
-    background: #ff4757;
-    border: none;
-    border-radius: 20px;
-    color: white;
-    cursor: pointer;
-}
-
-.heart {
-    position: absolute;
-    color: red;
-    font-size: 20px;
-    animation: subir 5s linear infinite;
-}
-
-@keyframes subir {
-    from {transform: translateY(100vh);} 
-    to {transform: translateY(-10vh);} 
-}
-</style></head><body><div class="envelope" onclick="abrirCarta()"></div><div class="carta" id="carta">
-    <h1 class="nome">💌 Karla</h1><img id="slide" src="foto1.jpg">
-
-<div class="texto" id="texto"></div>
-
-<button class="botao" onclick="surpresa()">Clique aqui ❤️</button>
-
-</div><audio id="musica" loop>
-    <source src="radiance.mp3" type="audio/mp3">
-</audio><script>
-function abrirCarta() {
-    document.querySelector(".envelope").style.display = "none";
-    document.getElementById("carta").style.display = "block";
-    document.getElementById("musica").play();
-    escreverTexto();
-}
-
-let fotos = ["foto1.jpg","foto2.jpg","foto3.jpg","foto4.jpg","foto5.jpg"];
-let i = 0;
-
-setInterval(() => {
-    i = (i + 1) % fotos.length;
-    document.getElementById("slide").src = fotos[i];
-}, 3000);
-
-// TEXTO DIGITANDO
-let mensagem = "Meu amor, você é tudo pra mim. Nada do que eu fizer vai ser maior do que o que sinto por você. Mesmo nas dificuldades, eu escolho você todos os dias. Quero viver minha vida inteira ao seu lado. Eu te amo mais do que palavras podem explicar ❤️";
-let index = 0;
-
-function escreverTexto() {
-    let el = document.getElementById("texto");
-    let intervalo = setInterval(() => {
-        el.innerHTML += mensagem.charAt(index);
-        index++;
-        if (index >= mensagem.length) clearInterval(intervalo);
-    }, 40);
-}
-
-// BOTÃO SURPRESA
-function surpresa() {
-    alert("Eu te amo muito, Karla ❤️ Você é a melhor coisa da minha vida!");
-}
-
-// CORAÇÕES
-function criarCoracao() {
-    const c = document.createElement("div");
-    c.className = "heart";
-    c.innerHTML = "❤️";
-    c.style.left = Math.random() * 100 + "vw";
-    document.body.appendChild(c);
-
-    setTimeout(() => c.remove(), 5000);
-}
-
-setInterval(criarCoracao, 300);
-</script></body>
+<body>
+  <div class="carta">
+    <h1>Para Karla ❤️</h1>
+    <p>
+      Você é muito especial pra mim 💖<br><br>
+      Fiz esse site só pra te lembrar disso 😊
+    </p>
+  </div>
+</body>
 </html>
